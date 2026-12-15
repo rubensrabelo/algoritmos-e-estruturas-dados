@@ -1,0 +1,54 @@
+# Plano de Estudos Nível Graduação: Estruturas de Dados e Algoritmos (Foco em Mercado: Go + Diferencial: Rust)
+
+## 1. Classificação da Bibliografia
+
+* **Livro Base:** *Data Structures and Algorithmic Thinking with Go* (Narasimha Karumanchi)
+  * **Justificativa:** É a obra mais completa em cobertura de currículo universitário (listas, pilhas, filas, árvores, heaps, conjuntos disjuntos, grafos, hashing, algoritmos gulosos, divisão e conquista e programação dinâmica) e traz centenas de exercícios progressivos. Como o foco principal de aplicação para o mercado é **Go**, ele serve perfeitamente para ganhar velocidade de resolução de problemas e domínio de entrevistas técnicas.
+* **Livro Complementar 1 (Intuição Visual e Base Conceitual):** *Entendendo Algoritmos: Um guia ilustrado para programadores e outros curiosos* (Aditya Y. Bhargava)
+  * **Papel:** Porta de entrada rápida antes de cada bloco denso. Serve para construir o modelo mental e a intuição visual de complexidade assintótica, recursão, tabelas hash, grafos e programação dinâmica sem fricção matemática inicial.
+* **Livro Complementar 2 (Engenharia de Baixo Nível e Alta Performance):** *Modern Data Structures and Algorithms in Rust* (DSAR, 2024)
+  * **Papel:** Laboratório de engenharia de sistemas. Usado seletivamente para reimplementar estruturas críticas com foco em gerenciamento de memória (*Stack* vs *Heap*, *ownership*, *borrowing*), segurança e concorrência moderna, gerando diferencial técnico de alto nível no portfólio.
+
+---
+
+## 2. Cronograma Modular
+
+| Módulo | Tópico Central | Leitura (Base e Complementos) | Prática / Exercícios | Ideia de Post no LinkedIn (Build in Public) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Módulo 1** | **Fundamentos, Análise Assintótica e Recursão** | **Base (Go):** Cap. 1 (Introduction) e Cap. 2 (Recursion & Backtracking)<br>**Comp. 1 (Visual):** Cap. 1 (Big O) e Cap. 3 (Recursão)<br>**Comp. 2 (Rust):** Parte I (Caps. 1 a 4 — Fundamentos e Tempos de Execução) | Implementar algoritmos recursivos clássicos (Torre de Hanói, geração de permutações/subconjuntos com *backtracking*) em Go e comparar o consumo de memória da pilha de chamadas (*call stack*) com versões iterativas. | **Benchmark prático:** Comparar o tempo de execução e alocação de memória de uma solução recursiva ingênua vs. recursão com *backtracking* e poda em Go, explicando como o Big O impacta o custo computacional real. |
+| **Módulo 2** | **Estruturas Lineares e Gerenciamento de Memória** | **Base (Go):** Cap. 3 (Linked Lists), Cap. 4 (Stacks) e Cap. 5 (Queues)<br>**Comp. 1 (Visual):** Cap. 2 (Arrays e Listas Encadeadas)<br>**Comp. 2 (Rust):** Parte II (Estruturas Lineares e *Smart Pointers* `Box`/`Rc`) | Construir listas simplesmente/duplamente encadeadas, pilhas e filas circulares do zero em Go (usando *generics*). Reimplementar uma Lista Encadeada ou Deque em Rust para dominar ponteiros e *ownership*. | **Engenharia por baixo do capô:** Mostrar o contraste entre implementar uma Lista Duplamente Encadeada em Go (com *Garbage Collector*) vs. Rust (lidando com o *borrow checker* e `Rc<RefCell<T>>`), destacando *cache locality* (Arrays vs. Listas). |
+| **Módulo 3** | **Árvores Binárias, BST e Árvores Balanceadas** | **Base (Go):** Cap. 6 (Trees)<br>**Comp. 1 (Visual):** Revisão de Busca Binária (Cap. 1)<br>**Comp. 2 (Rust):** Parte III (Árvores e Estruturas Hierárquicas) | Implementar percursos (*In-order, Pre-order, Post-order, Level-order*) recursivos e iterativos em Go. Construir uma Árvore Binária de Busca (BST) e uma AVL (ou Red-Black) com inserção, remoção e validação de balanceamento. | **Visualização de degradação:** Demonstrar na prática o que acontece quando inserimos dados ordenados em uma BST comum (degradação para $O(n)$) versus uma árvore auto-balanceada ($O(\log n)$), ilustrando com métricas de altura e tempo de busca. |
+| **Módulo 4** | **Filas de Prioridade, Heaps e Conjuntos Disjuntos (Union-Find)** | **Base (Go):** Cap. 7 (Priority Queues & Heaps) e Cap. 8 (Disjoint Sets ADT)<br>**Comp. 2 (Rust):** Parte III (Heaps e Estruturas Especializadas) | Implementar um *Binary Min/Max Heap* sobre um *slice* em Go (sem usar `container/heap`), aplicar no problema *Top-K Elements* e implementar *Union-Find* com *Path Compression* e *Union by Rank*. | **Otimização algorítmica:** Explicar como a estrutura *Union-Find* com *Path Compression* resolve problemas de conectividade dinâmica em tempo quase constante $O(\alpha(n))$, mostrando antes e depois da otimização. |
+| **Módulo 5** | **Tabelas Hash, Busca e Ordenação Avançada** | **Base (Go):** Cap. 10 (Sorting), Cap. 11 (Searching), Cap. 12 (Selection) e Cap. 14 (Hashing)<br>**Comp. 1 (Visual):** Cap. 2 (Selection Sort), Cap. 4 (Quicksort) e Cap. 5 (Tabelas Hash)<br>**Comp. 2 (Rust):** Parte I (Cap. 5 - Divide & Conquer) e Parte III (Hash Maps) | Implementar *Merge Sort*, *Quick Sort* (com pivô aleatório) e *Heap Sort* em Go. Construir uma Tabela Hash do zero com tratamento de colisões (*Separate Chaining* e *Open Addressing*). | **Análise de colisões:** Construir um pequeno experimento testando diferentes fatores de carga (*load factor*) em uma Tabela Hash feita do zero em Go e mostrar como a degradação por colisões afeta a latência $O(1) \rightarrow O(n)$. |
+| **Módulo 6** | **Algoritmos em Grafos** | **Base (Go):** Cap. 9 (Graph Algorithms)<br>**Comp. 1 (Visual):** Cap. 6 (BFS) e Cap. 7 (Dijkstra)<br>**Comp. 2 (Rust):** Parte V (Caps. 20 a 26 — Algoritmos em Grafos) | Representar grafos via Lista de Adjacência em Go. Implementar BFS, DFS, Ordenação Topológica (Kahn e DFS), Dijkstra (com Heap), Bellman-Ford e Árvore Geradora Mínima (Kruskal usando o Union-Find do Módulo 4). | **Caso de uso real:** Modelar uma rede de dependências de tarefas ou malha logística em Go, aplicando Ordenação Topológica para detectar ciclos de dependência e Dijkstra para roteamento de menor custo. |
+| **Módulo 7** | **Paradigmas de Projeto: Gulosos, Divisão e Conquista e Programação Dinâmica** | **Base (Go):** Caps. 16 a 19 (Design Techniques, Greedy, Divide & Conquer, Dynamic Programming)<br>**Comp. 1 (Visual):** Cap. 8 (Gulosos) e Cap. 9 (Programação Dinâmica)<br>**Comp. 2 (Rust):** Parte IV (Caps. 16 a 19 — Projeto e Análise) | Resolver problemas clássicos nas duas abordagens de PD (*Memoization* Top-Down vs. *Tabulation* Bottom-Up): Mochila 0/1 (*Knapsack*), Maior Subsequência Comum (LCS), Distância de Edição e Troco Mínimo. | **Do exponencial ao polinomial:** Mostrar a evolução de um problema clássico (ex: *Knapsack* ou *Edit Distance*) saindo de $O(2^n)$ na força bruta para $O(n \cdot W)$ com Programação Dinâmica, destacando a redução de uso de memória com otimização de espaço. |
+| **Módulo 8** | **Algoritmos de Strings e Tópicos Avançados** | **Base (Go):** Cap. 15 (String Algorithms) e Cap. 20 (Complexity Classes)<br>**Comp. 2 (Rust):** Parte VI (Caps. 27 a 36 — Tópicos Selecionados e Concorrência em Estruturas) | Implementar uma *Trie* (Árvore de Prefixos) para *autocomplete* e o algoritmo KMP (*Knuth-Morris-Pratt*) para busca de padrões em texto. Implementar uma estrutura concorrente (*Thread-Safe Hash Map* ou fila concorrente) em Rust. | **Estruturas concorrentes:** Apresentar uma comparação prática de segurança e vazão (*throughput*) entre uma estrutura protegida por `sync.RWMutex` em Go e uma estrutura concorrente segura garantida em tempo de compilação em Rust. |
+
+---
+
+## 3. Trabalhos Práticos / Projetos Integradores
+
+Para consolidar o aprendizado e gerar repositórios de alto impacto no GitHub, você desenvolverá **2 Projetos Integradores** ao longo da trilha:
+
+### Projeto Integrador 1 (Após o Módulo 5): Motor de Indexação e Cache em Memória (*Mini-Redis / Search Engine Core*)
+* **Objetivo:** Integrar estruturas lineares, árvores balanceadas, heaps e tabelas hash em um sistema backend funcional escrito em **Go**, com um módulo crítico de armazenamento em **Rust** (ou versão comparativa).
+* **Requisitos Técnicos:**
+  1. **Armazenamento Chave-Valor:** Implementar uma Tabela Hash própria (sem usar o `map` nativo para o núcleo) com redimensionamento dinâmico (*rehashing*).
+  2. **Política de Evicção (LRU Cache):** Combinar a Tabela Hash com uma Lista Duplamente Encadeada própria para remover itens menos recentemente usados em tempo $O(1)$.
+  3. **Expiração por TTL:** Utilizar um *Min-Heap* (Fila de Prioridade) para gerenciar chaves com tempo de expiração e removê-las eficientemente.
+  4. **Índice Ordenado:** Manter uma Árvore Balanceada (AVL) para suportar consultas por intervalo (*range queries*).
+  5. **Interface:** Expor o motor via servidor TCP simples ou API HTTP/CLI em Go.
+* **Entregáveis:** Repositório no GitHub com arquitetura limpa, testes unitários cobrindo casos de borda, arquivo `README.md` explicando a complexidade Big O de cada operação e resultados de *benchmarks* (`go test -bench`).
+* **Critérios de Avaliação:** Ausência de vazamento de memória, cumprimento estrito das complexidades assintóticas ($O(1)$ para Get/Put/Evict, $O(\log n)$ para TTL e Range Query) e clareza na documentação técnica.
+
+### Projeto Integrador 2 (Após o Módulo 8): Roteador Logístico e Buscador Inteligente de Malhas
+* **Objetivo:** Integrar grafos, programação dinâmica, tries e algoritmos gulosos em uma aplicação de resolução de rotas e busca textual de alta performance.
+* **Requisitos Técnicos:**
+  1. **Autocomplete de Localidades:** Construir uma *Trie* em Go capaz de sugerir cidades/pontos de entrega por prefixo em tempo proporcional ao tamanho da palavra, ranqueando resultados usando um *Max-Heap*.
+  2. **Motor de Roteamento:** Carregar um grafo ponderado e direcionado (representando uma malha viária ou rede de servidores) e implementar:
+     * Cálculo de caminho mínimo com **Dijkstra** (usando Heap próprio).
+     * Verificação de conectividade e redundância de rede usando **Union-Find** + **Kruskal** (Árvore Geradora Mínima).
+  3. **Otimização de Carga (PD):** Antes de despachar o veículo na rota calculada, executar um solver de Programação Dinâmica (Knapsack 0/1) para maximizar o valor das encomendas transportadas respeitando a capacidade de peso do veículo.
+  4. **Módulo de Alta Performance em Rust:** Implementar o núcleo pesado de cálculo de caminhos mínimos (Dijkstra/A*) em Rust, expondo-o via CLI ou biblioteca integrada, comparando o desempenho bruto com a versão em Go.
+* **Entregáveis:** Repositório no GitHub com dataset de teste realista (ex: coordenadas reais de cidades ou grafos sintéticos com +50.000 vértices), suite de testes automatizados e relatório comparativo de performance (Go vs. Rust).
+* **Critérios de Avaliação:** Escalabilidade com grafos grandes, correta modelagem de memória, tratamento de grafos desconexos ou com ciclos e qualidade da análise de trade-offs entre tempo e espaço.
