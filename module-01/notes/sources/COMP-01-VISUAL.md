@@ -1,19 +1,18 @@
 # Capítulo 01 — Introdução a Algoritmos
 
 ## O que é um Algoritmo?
-De forma prática, um algoritmo é uma sequência finita e bem definida de passos lógicos criados para resolver um problema ou executar uma tarefa computacional.
 
----
+Na prática, um algoritmo é uma receita com um número limitado e claro de passos lógicos para resolver um problema ou concluir uma tarefa no computador.
 
 ## O Problema de Busca: Linear vs. Binária
 
-Quando precisamos localizar um item em uma coleção de dados, a estratégia escolhida impacta diretamente o tempo de resposta conforme o volume de dados cresce:
+Ao procurar um item em uma lista de dados, a estratégia usada define o quão rápido você terá a resposta conforme a lista cresce:
 
-* **Busca Simples (Linear) — $O(n)$:** Verifica elemento por elemento, do início ao fim. No pior caso (item no final ou inexistente), exige percorrer toda a entrada.
-* **Busca Binária — $O(\log n)$:** Exige que a **entrada esteja previamente ordenada**. Em vez de testar um por um, o algoritmo avalia o elemento central e descarta metade do espaço de busca a cada iteração.
-  * **Saída:** Retorna o índice (localização) do elemento encontrado ou `None`/`nil` (caso não exista na lista).
+* **Busca Simples (Linear) — $O(n)$:** Olha item por item, do começo ao fim. No pior cenário (quando o item está por último ou não existe), é preciso checar toda a lista.
+* **Busca Binária — $O(\log n)$:** Só funciona se a **lista já estiver ordenada**. Em vez de checar um por um, ela olha o item bem do meio e elimina metade das opções a cada tentativa.
+* **Resultado:** Devolve a posição (índice) onde o item está ou `None`/`nil` (se o item não estiver na lista).
 
-### Fluxo da Busca Binária Passo a Passo
+### Passo a Passo da Busca Binária
 
 ```mermaid
 flowchart TD
@@ -30,13 +29,21 @@ flowchart TD
     J --> C
 ```
 
-[Clique aqui](../../python/pesquisa_binaria.py) para visualizar o código em Python.
+[Clique aqui](../../python/binary_search.py) para ver o código em Python.
 
-## Tempo de Execução
 
-## Notação Big O
+## Tempo de Execução e Notação Big O
+
+A **notação Big O** é uma forma padrão de medir a velocidade e a eficiência de um algoritmo. Ela é essencial quando você usa códigos prontos de outras pessoas e precisa avaliar se aquela solução é realmente boa.
+
+Pontos principais sobre o Big O:
+
+* **Foco no crescimento, não no relógio:** O Big O não mede o tempo em segundos, mas sim como o **número de operações aumenta** à medida que a quantidade de dados cresce.
+* **Taxas diferentes:** Algoritmos diferentes crescem em velocidades diferentes; saber disso evita que seu programa trave quando receber muitos dados.
+* **Pior cenário:** A notação Big O sempre considera a pior hipótese possível (o máximo de passos que o algoritmo pode levar para terminar).
 
 ---
 
 ## Referência
+
 * BHARGAVA, Aditya Y. *Entendendo Algoritmos: Um guia ilustrado para programadores e outros curiosos*. Cap. 1.
