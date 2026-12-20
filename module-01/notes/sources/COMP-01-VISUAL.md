@@ -1,4 +1,4 @@
-# Módulo 01 — Fundamentos e Recursão
+# Módulo 01 — Fundamentos, Análise Assintótica e Recursão
 
 ## Capítulo 01 — Introdução a Algoritmos
 
@@ -70,7 +70,6 @@ flowchart TD
 ```
 
 [Clique aqui](../../python/factorial.py) para ver o código em Python de forma recursiva.
-
 
 ### Vantagens e Custos da Pilha de Chamadas
 
