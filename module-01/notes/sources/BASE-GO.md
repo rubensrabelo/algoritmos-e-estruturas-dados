@@ -195,6 +195,28 @@ xychart-beta
 > * **Notações ($O, \Omega, \Theta$) ≠ Casos (Melhor, Pior, Médio):** Limites matemáticos se aplicam a qualquer cenário de entrada.
 > * **Foco no $O$:** Prioriza o teto de tempo ($O$); $\Omega$ é pouco útil sozinho e $\Theta$ vale quando $O$ e $\Omega$ coincidem.
 
+### Por que "Análise Assintótica"?
+
+Na matemática, **assíntota** é uma curva que se aproxima de outra no infinito. Usamos esse nome porque buscamos uma função de referência $g(n)$ que aproxime o comportamento do algoritmo $f(n)$ quando a entrada cresce ($n \to \infty$).
+
+
+### Regras Práticas para Calcular a Complexidade
+
+Para determinar o tempo de execução de um algoritmo sem precisar contar cada instrução manualmente, aplicamos cinco regras gerais:
+
+1. **Laços simples (*Loops*):** Multiplique o tempo das instruções internas pelo número de repetições do laço.  
+   *(Ex: um bloco constante rodando $n$ vezes resulta em $c \cdot n = O(n)$).*
+2. **Laços aninhados (*Nested Loops*):** Analise de dentro para fora e multiplique o tamanho de todos os laços envolvidos.  
+   *(Ex: dois laços de tamanho $n$ um dentro do outro resultam em $c \cdot n \cdot n = O(n^2)$).*
+3. **Instruções consecutivas:** Some as complexidades de cada bloco executado em sequência e mantenha apenas o termo de maior grau.  
+   *(Ex: $O(1) + O(n) + O(n^2) = O(n^2)$).*
+4. **Condicionais (`if-then-else`):** No pior caso, considere o tempo do teste somado ao ramo mais demorado (`then` ou `else`, o que tiver maior complexidade).
+5. **Complexidade logarítmica ($O(\log n)$):** Ocorre quando um algoritmo corta (ou multiplica) o tamanho do problema por uma fração constante a cada passo — geralmente pela metade — gastando tempo constante por etapa (como na **busca binária**).
+
+> **Nota de Estudo:**
+> * Revisar **somatórios** (PA, PG e série harmônica) e **propriedades de logaritmos** — são a base matemática para calcular a complexidade de laços e algoritmos recursivos.
+
+Continuar em 1.22
 
 ---
 
