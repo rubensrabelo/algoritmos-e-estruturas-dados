@@ -216,7 +216,31 @@ Para determinar o tempo de execução de um algoritmo sem precisar contar cada i
 > **Nota de Estudo:**
 > * Revisar **somatórios** (PA, PG e série harmônica) e **propriedades de logaritmos** — são a base matemática para calcular a complexidade de laços e algoritmos recursivos.
 
-Continuar em 1.22
+### Teorema Mestre (Divisão e Conquista)
+
+Algoritmos de **Divisão e Conquista** quebram um problema de tamanho $n$ em $a$ subproblemas de tamanho $n/b$, e depois realizam um trabalho extra de combinação. Sua equação de tempo segue o padrão:
+
+$$T(n) = aT\left(\frac{n}{b}\right) + \Theta(n^k \log^p n)$$
+
+Onde:
+* $a \ge 1$ (número de subproblemas)
+* $b > 1$ (fator de redução da entrada)
+* $k \ge 0$ e $p$ é um número real (custo para dividir e combinar os resultados)
+
+Comparamos o ritmo de multiplicação dos subproblemas ($\log_b a$) com o custo da combinação ($k$):
+
+1. **Se $\log_b a > k$** *(o custo de gerar subproblemas domina)*:
+   $$T(n) = \Theta\left(n^{\log_b a}\right)$$
+
+2. **Se $\log_b a = k$** *(os custos se equilibram)*:
+   * **Se $p > -1$:** $T(n) = \Theta\left(n^k \log^{p+1} n\right)$
+   * **Se $p = -1$:** $T(n) = \Theta\left(n^k \log \log n\right)$
+   * **Se $p < -1$:** $T(n) = \Theta\left(n^k\right)$
+
+3. **Se $\log_b a < k$** *(o custo de combinar os resultados domina)*:
+   * **Se $p \ge 0$:** $T(n) = \Theta\left(n^k \log^p n\right)$
+   * **Se $p < 0$:** $T(n) = O\left(n^k\right)$
+
 
 ---
 
