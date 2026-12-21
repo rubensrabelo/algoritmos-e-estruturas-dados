@@ -36,7 +36,7 @@ Para avaliar a qualidade de um algoritmo, observamos dois critérios principais:
 1. **Correção:** Ele resolve o problema e termina em um número finito de passos?
 2. **Eficiência:** Quantos recursos ele consome para rodar?
 
-## Análise de Algoritmos
+### Análise de Algoritmos
 
 **`Por quê?`** Ajuda a escolher o algoritmo mais vantajoso (que gasta menos tempo e memória) para resolver um problema.
 
@@ -82,6 +82,118 @@ flowchart LR
         F --> G["O(n!)<br>Fatorial"]
     end
 ```
+
+### Tipos de Análise
+
+Para avaliar um algoritmo, usamos uma notação padrão que expressa como o tempo cresce de acordo com o volume de dados — é daí que surge a **análise assintótica**.
+
+Ela se divide em três cenários:
+1. **Pior caso:** Limite máximo de tempo que o algoritmo pode levar (situação mais desfavorável).
+2. **Melhor caso:** Limite mínimo de tempo para concluir a tarefa (situação ideal).
+3. **Caso médio:** Tempo típico esperado para a maioria das entradas reais.
+
+### Notação Assintótica
+
+#### Notação Big-O ($O$)
+
+Estabelece um **teto máximo** para o tempo de execução de um algoritmo, indicado por $f(n) = O(g(n))$.
+
+Em outras palavras, busca-se a **menor curva de referência** $g(n)$ que consiga conter o tempo do nosso algoritmo $f(n)$ sem ser ultrapassada.
+
+**Definição formal:**
+$$O(g(n)) = \{ f(n) \mid \text{existem constantes positivas } c \text{ e } n_0 \text{ tais que } 0 \le f(n) \le c \cdot g(n) \text{ para todo } n \ge n_0 \}$$
+
+* **Ponto de corte ($n_0$):** É o tamanho mínimo da entrada a partir do qual o comportamento assintótico realmente importa.
+* **Entradas pequenas ($n < n_0$):** São ignoradas na análise, pois oscilações iniciais não refletem a escala real do algoritmo.
+
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    xyChart:
+      backgroundColor: "transparent"
+      plotColorPalette: "#2563EB, #EA580C"
+      xAxisLineColor: "#64748B"
+      yAxisLineColor: "#64748B"
+      xAxisLabelColor: "#64748B"
+      yAxisLabelColor: "#64748B"
+      titleColor: "#64748B"
+---
+xychart-beta
+    title "Intuição Big-O"
+    x-axis "Tamanho da entrada (n)" ["1", "2", "3", "4 (n₀)", "5", "6", "7", "8"]
+    y-axis "Taxa de crescimento" 0 --> 45
+    line "c·g(n)" [6, 10, 16, 22, 25, 29, 35, 44]
+    line "f(n)" [12, 5, 26, 22, 14, 18, 25, 32]
+```
+
+#### Notação Big-Omega ($\Omega$)
+
+Estabelece um **piso mínimo** para o tempo de execução de um algoritmo, indicado por $f(n) = \Omega(g(n))$.
+
+Em outras palavras, buscamos a **maior curva de referência** $g(n)$ que consiga acompanhar o nosso algoritmo $f(n)$ por baixo, sem ultrapassá-lo quando a entrada cresce.
+
+**Definição formal:**
+$$\Omega(g(n)) = \{ f(n) \mid \text{existem constantes positivas } c \text{ e } n_0 \text{ tais que } 0 \le c \cdot g(n) \le f(n) \text{ para todo } n \ge n_0 \}$$
+
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    xyChart:
+      backgroundColor: "transparent"
+      plotColorPalette: "#2563EB, #EA580C"
+      xAxisLineColor: "#64748B"
+      yAxisLineColor: "#64748B"
+      xAxisLabelColor: "#64748B"
+      yAxisLabelColor: "#64748B"
+      titleColor: "#64748B"
+---
+xychart-beta
+    title "Intuição Big-Omega"
+    x-axis "Tamanho da entrada (n)" ["1", "2", "3", "4 (n₀)", "5", "6", "7", "8"]
+    y-axis "Taxa de crescimento" 0 --> 45
+    line "c·g(n)" [4, 8, 13, 18, 21, 24, 28, 33]
+    line "f(n)" [10, 4, 20, 18, 26, 31, 37, 44]
+```
+
+#### Notação Big-Theta ($\Theta$)
+
+Estabelece um **limite exato** (*tight bound*) para o crescimento do algoritmo, representado por $f(n) = \Theta(g(n))$.
+
+Quando o teto ($O$) e o piso ($\Omega$) convergem para a mesma ordem de grandeza, significa que o algoritmo evolui exatamente no mesmo ritmo da função de referência $g(n)$ — ficando contido entre dois múltiplos constantes dela.
+
+**Definição formal:**
+$$\Theta(g(n)) = \{ f(n) \mid \text{existem constantes positivas } c_1, c_2 \text{ e } n_0 \text{ tais que } 0 \le c_1 \cdot g(n) \le f(n) \le c_2 \cdot g(n) \text{ para todo } n \ge n_0 \}$$
+
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    xyChart:
+      backgroundColor: "transparent"
+      plotColorPalette: "#2563EB, #EA580C, #10B981"
+      xAxisLineColor: "#64748B"
+      yAxisLineColor: "#64748B"
+      xAxisLabelColor: "#64748B"
+      yAxisLabelColor: "#64748B"
+      titleColor: "#64748B"
+---
+xychart-beta
+    title "Intuição Big-Theta | Azul: c₂·g(n) · Laranja: f(n) · Verde: c₁·g(n)"
+    x-axis "Tamanho da entrada (n)" ["1", "2", "3", "4 (n₀)", "5", "6", "7", "8"]
+    y-axis "Taxa de crescimento" 0 --> 50
+    line "c₂·g(n)" [8, 13, 19, 25, 31, 37, 43, 50]
+    line "f(n)" [14, 5, 22, 20, 22, 27, 32, 38]
+    line "c₁·g(n)" [4, 7, 11, 15, 18, 21, 24, 28]
+```
+
+> **Notas Importantes:**
+> * **Notações ($O, \Omega, \Theta$) ≠ Casos (Melhor, Pior, Médio):** Limites matemáticos se aplicam a qualquer cenário de entrada.
+> * **Foco no $O$:** Prioriza o teto de tempo ($O$); $\Omega$ é pouco útil sozinho e $\Theta$ vale quando $O$ e $\Omega$ coincidem.
 
 
 ---
