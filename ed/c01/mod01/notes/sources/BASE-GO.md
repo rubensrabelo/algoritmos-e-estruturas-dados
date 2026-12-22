@@ -282,6 +282,77 @@ Calcula o **custo médio por operação** ao longo de uma **sequência**, diluin
 * **Objetivo:** Evitar o pessimismo do pior caso isolado quando uma operação cara facilita todas as seguintes.
 * **Diferença do Caso Médio:** Avalia o **pior caso da sequência inteira** de forma determinística (sem usar probabilidade nem supor entradas favoráveis).
 
+---
+
+## Capítulo 02 — Recursão e Backtracking
+
+A **recursão** ocorre quando uma função chama a si mesma para resolver subtarefas menores de um problema maior.
+
+### Estrutura da Função Recursiva
+* **Caso Base:** É a condição de parada em que a função resolve a tarefa diretamente, sem precisar se chamar novamente.
+* **Caso Recursivo:** É a etapa em que a função chama a si mesma para resolver uma subtarefa reduzida até alcançar o caso base.
+
+### Comportamento na Memória e Legibilidade
+* **Custo de Memória:** Cada nova chamada cria uma cópia independente das variáveis da função na memória (pilha de chamadas), que só é liberada quando a execução retorna um resultado.
+* **Leitura vs. Rastreamento:** Embora o código recursivo pareça curto e simples, visualizar e rastrear o fluxo completo de execução exige mais atenção e tempo.
+
+```mermaid
+flowchart LR
+    Main["main()"] --> F4["4!"]
+    F4 -- "chama" --> F3["4 * 3!"]
+    F3 -- "chama" --> F2["3 * 2!"]
+    F2 -- "chama" --> F1["2 * 1!"]
+    F1 -- "caso base" --> F0["1"]
+
+    F0 -- "retorna 1" --> F1
+    F1 -- "2 * 1 = 2" --> F2
+    F2 -- "3 * 2 = 6" --> F3
+    F3 -- "4 * 6 = 24" --> F4
+    F4 -- "retorna 24" --> Main
+```
+
+### Recursão vs. Iteração
+
+A escolha entre recursão e iteração depende do problema: a **recursão** espelha melhor a lógica de problemas complexos, mas tem custo extra de memória na pilha (*stack frame*) a cada chamada.
+
+| Critério | Recursão | Iteração |
+| :--- | :--- | :--- |
+| **Condição de parada** | Quando atinge o **caso base**. | Quando a **condição do laço** se torna falsa. |
+| **Uso de memória** | Exige espaço extra na pilha (*stack*) a cada chamada. | **Não** exige espaço extra a cada repetição. |
+| **Erro de loop infinito** | Estoura a memória (*Stack Overflow*). | Roda indefinidamente sem travar por falta de memória. |
+| **Clareza da solução** | Mais natural e simples para problemas complexos. | Nem sempre é óbvia ou direta de escrever. |
+
+[Clique aqui](../../code/go/recursion/sorted.go) para visualizar um exemplo
+
+### Backtracking
+
+### Backtracking (Retrocesso)
+
+O **Backtracking** é uma forma refinada de força bruta que usa recursão para buscar soluções de maneira sistemática, descartando caminhos inválidos cedo (**poda / pruning**).
+
+* **Como funciona:** Você escolhe uma opção disponível e avança recursivamente. Se o caminho levar a um beco sem saída, você volta (*backtrack*) apenas até o ponto de decisão anterior mais recente e testa a próxima alternativa.
+* **Árvore de Decisão:** O estado inicial é a raiz e a solução desejada é uma das folhas. Ao eliminar escolhas obviamente inviáveis em cada nó, evita-se testar todas as combinações possíveis.
+* **Quando não há solução:** Se o algoritmo recuar até o estado inicial e esgotar todas as alternativas, o problema não possui solução viável.
+* **Aplicações comuns:** Geração de strings binárias ($2^n$), permutações ($n!$), combinações e strings $k$-árias ($k^n$).
+
+```mermaid
+flowchart LR
+    Start["Estado Inicial"] --> Choice["Escolher opção"]
+    Choice --> CheckOpt{"Há opções?"}
+    
+    CheckOpt -- "Não" --> Back["Retroceder (Backtrack)"]
+    Back --> Root{"Chegou ao início?"}
+    Root -- "Não" --> Choice
+    Root -- "Sim" --> NoSol["Sem Solução"]
+
+    CheckOpt -- "Sim" --> Valid{"Caminho válido?"}
+    Valid -- "Não (Poda)" --> Choice
+    Valid -- "Sim" --> Goal{"É solução final?"}
+    Goal -- "Não" --> Choice
+    Goal -- "Sim" --> End["Imprimir Solução"]
+```
+
+[Clique aqui](../../code/go/backtracking/connected_cells.go) para visualizar um exemplo
 
 ---
 
