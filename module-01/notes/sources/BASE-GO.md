@@ -241,6 +241,47 @@ Comparamos o ritmo de multiplicação dos subproblemas ($\log_b a$) com o custo 
    * **Se $p \ge 0$:** $T(n) = \Theta\left(n^k \log^p n\right)$
    * **Se $p < 0$:** $T(n) = O\left(n^k\right)$
 
+### Teorema Mestre para Subtração e Conquista
+
+Algoritmos de **Subtração e Conquista** reduzem o tamanho da entrada por uma constante $b$ a cada passo recursivo:
+
+$$T(n) = aT(n - b) + f(n)$$
+
+Onde $a > 0$ (chamadas recursivas), $b > 0$ (redução da entrada) e $f(n) \in O(n^k)$ com $k \ge 0$ (custo local). A complexidade depende apenas de **$a$**:
+
+| Condição | Complexidade $T(n)$ | Exemplo / Comportamento |
+| :--- | :--- | :--- |
+| **$a < 1$** | $O(n^k)$ | Domina apenas o custo local $f(n)$. |
+| **$a = 1$** | $O(n^{k+1})$ | Árvore de altura linear ($n/b$) com 1 chamada por nível *(ex: Busca Linear)*. |
+| **$a > 1$** | $O\left(n^k \cdot a^{\frac{n}{b}}\right)$ | Crescimento exponencial de chamadas *(ex: Torre de Hanói $\rightarrow O(2^n)$)*. |
+
+
+### Variante: Divisão Assimétrica
+
+Quando um algoritmo de **Divisão e Conquista** quebra a entrada em duas partes desiguais com custo linear de combinação:
+
+$$T(n) = T(\alpha n) + T((1 - \alpha)n) + \beta n$$
+
+Onde $0 < \alpha < 1$ e $\beta > 0$ são constantes.
+
+* **Complexidade:** $T(n) = O(n \log n)$ — mesmo com divisões muito desbalanceadas (como $1\%$ e $99\%$), o tempo continua linearítmico desde que $\alpha$ seja constante.
+
+### Método de Chutar e Confirmar (*Guessing and Confirming*)
+
+Usado quando uma recorrência não se encaixa em nenhum Teorema Mestre. A ideia é **estimar uma solução** $g(n)$ e **validá-la por indução matemática**, ajustando o palpite até que ele passe nos dois testes de limite:
+
+1. **Teto ($O$):** Provar que $T(n) \le c \cdot g(n)$ — se falhar, o chute é **pequeno demais** e precisa aumentar.
+2. **Piso ($\Omega$):** Provar que $T(n) \ge k \cdot g(n)$ — se falhar, o chute é **grande demais** e precisa diminuir.
+
+Quando a mesma função $g(n)$ passa nos dois testes (para constantes positivas $c$ e $k$), encontramos o limite exato **$T(n) = \Theta(g(n))$**.
+
+### Análise Amortizada (*Amortized Analysis*)
+
+Calcula o **custo médio por operação** ao longo de uma **sequência**, diluindo o peso de operações raras e caras entre várias baratas (ex.: ordenar um vetor em $O(n \log n)$ uma vez para fazer $n$ consultas em $O(1)$ gera custo amortizado de $O(\log n)$).
+
+* **Objetivo:** Evitar o pessimismo do pior caso isolado quando uma operação cara facilita todas as seguintes.
+* **Diferença do Caso Médio:** Avalia o **pior caso da sequência inteira** de forma determinística (sem usar probabilidade nem supor entradas favoráveis).
+
 
 ---
 
