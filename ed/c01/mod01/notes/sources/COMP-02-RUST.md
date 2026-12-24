@@ -64,6 +64,50 @@ Este capítulo explora os diferenciais técnicos do Rust, as estruturas de dados
 ### Conclusão e Prática
 * O capítulo encerra incentivando a fixação por meio de exercícios práticos em Rust focados em *ownership*, comparação entre *arrays* e *vectors*, tratamento de colisões em *hash maps*, programação dinâmica e estruturas concorrentes.
 
+---
+
+## Capítulo 3 — Fundamentos da Programação em Rust para Algoritmos
+
+Este capítulo aprofunda os pilares da linguagem **Rust** essenciais para projetar algoritmos eficientes, seguros e escaláveis: modelo de propriedade, sistema de tipos, iteradores com programação funcional e concorrência.
+
+### Modelo de Ownership (Propriedade) em Rust
+
+* **Regra da Posse Única:** Todo valor em Rust pertence a uma única variável (*owner*) e é desalocado automaticamente quando ela sai de escopo, eliminando vazamentos de memória e pausas de *Garbage Collector*.
+* **Semântica de Movimento (*Move*):** Ao atribuir ou passar um valor não-copiável (como `String`) para outra variável ou função, a posse é transferida e a variável original torna-se inválida em tempo de compilação, prevenindo modificações simultâneas.
+* **Empréstimo (*Borrowing*):** Permite acessar dados sem tomar posse por meio de referências imutáveis (`&T`, múltiplas leituras simultâneas) ou mutáveis (`&mut T`, acesso exclusivo de leitura e escrita, sem nenhuma outra referência ativa ao mesmo tempo).
+* **Anotações de *Lifetime*:** Garantem em tempo de compilação que nenhuma referência sobreviva mais tempo do que o dado ao qual aponta, evitando *dangling references*.
+* **Impacto em Algoritmos:** Evita cópias desnecessárias em grandes volumes de dados e exige planejamento em algoritmos recursivos e estruturas baseadas em nós (como listas encadeadas e árvores), onde `Rc<T>` (contagem de referências) e `RefCell<T>` (mutabilidade interna) permitem posse compartilhada segura.
+
+### Sistema de Tipos e Seu Papel nos Algoritmos
+
+* **Tipagem Estática e Inferência:** Os tipos são verificados em tempo de compilação, bloqueando falhas antes da execução e permitindo otimizações específicas por tipo, enquanto a inferência (ex.: `let x = 10;`) reduz verbosidade sem perder segurança.
+* **Genéricos e *Traits*:** Permitem escrever algoritmos reutilizáveis para múltiplos tipos sem perda de performance. *Traits* funcionam como interfaces que restringem comportamentos exigidos (ex.: exigir `T: Ord` para ordenação ou `T: PartialEq` para busca).
+* **Tratamento Explícito de Erros:** Os tipos `Result<T, E>` e `Option<T>`, combinados com *pattern matching* (`match`), obrigam o tratamento de casos de borda e entradas inesperadas sem *crashes* silenciosos.
+
+### Iteradores e Programação Funcional
+
+* **A *Trait* `Iterator`:** Baseada no método `next()`, que retorna `Some(item)` enquanto houver elementos ou `None` ao final da sequência.
+* **Avaliação Preguiçosa (*Lazy Evaluation*):** Operações encadeadas (como `.filter()`, `.map()`, `.fold()`, `.collect()` e `.sum()`) só são executadas quando consumidas, processando os elementos em uma única passagem e evitando cálculos intermediários desnecessários.
+* **Iteradores Customizados:** Estruturas próprias (como um `Counter`) podem implementar `Iterator` para aproveitar nativamente todo o ecossistema funcional da biblioteca padrão.
+* **Imutabilidade e Funções de Ordem Superior:** Variáveis imutáveis por padrão e funções que recebem *closures* (como `filter` e `map`) reduzem efeitos colaterais e tornam os algoritmos mais declarativos, previsíveis e fáceis de depurar.
+
+### Concorrência em Rust para Algoritmos Paralelos
+
+* ***Threads* (`std::thread`):** Permitem dividir dados em blocos e processar partes de um algoritmo simultaneamente em múltiplos núcleos de CPU (paralelismo de dados, como no *Merge Sort* paralelo usando `split_at_mut` e `join`).
+* **Canais (*Channels*):** Comunicação unidirecional entre *threads* por troca de mensagens (`Sender` e `Receiver`), desacoplando o compartilhamento de dados e evitando condições de corrida.
+* ***Mutex* e Operações Atômicas:** `std::sync::Mutex` garante acesso exclusivo a estados mutáveis compartilhados (com risco de *deadlock* se mal sincronizado), enquanto tipos atômicos (`std::sync::atomic::AtomicUsize`) oferecem sincronização *lock-free* de baixa latência para contadores e *flags*.
+* **Paralelismo Baseado em Tarefas (`async`/`await`):** Junto a *runtimes* como `tokio` ou `async-std`, permite concorrência não-bloqueante altamente eficiente para operações intensivas de I/O (como requisições de rede simultâneas).
+
+### Conclusão e Prática
+
+### Conclusão e Prática
+
+* O capítulo encerra incentivando a fixação por meio de exercícios práticos em Rust focados em percurso recursivo de árvores com *move semantics*, ordenação genérica com *traits* customizadas, *pipelines* de dados com iteradores preguiçosos, multiplicação paralela de matrizes com *threads* e sincronização, e gerenciamento de múltiplas referências com *lifetimes* explícitos.
+
+---
+
+Chapter 4 Design of Algorithms and Running Times
+
 
 --- 
 
