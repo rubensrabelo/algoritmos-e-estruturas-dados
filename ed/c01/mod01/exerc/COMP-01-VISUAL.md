@@ -30,6 +30,24 @@ $O(n)$ — Embora leia apenas uma fração dos registros (nomes com A), a notaç
 
 ---
 
+## Capítulo 03 — Recursão
+
+**Questão 3.1**
+
+Com base na pilha de chamadas, podemos identificar que:
+
+1. A função `sauda` foi chamada primeiro com o parâmetro `nome = "maggie"`.
+2. Durante sua execução, `sauda` chamou a função `sauda2`, também passando `nome = "maggie"`.
+3. A função `sauda` está pausada (suspensa), aguardando a conclusão de `sauda2`.
+4. A função `sauda2` está no topo da pilha (em execução) e será concluída e desempilhada primeiro, devolvendo o controle para que `sauda` finalize.
+
+**Questão 3.2**
+
+Como a memória é finita e nenhuma chamada chega a um caso base para ser desempilhada, a pilha continua crescendo até esgotar sua capacidade. Quando isso ocorre, acontece um **estouro de pilha (*Stack Overflow*)** e o programa é encerrado com erro (como o `RecursionError` em Python).
+
+
+---
+
 ## Referência
 
 * BHARGAVA, Aditya Y. *Entendendo Algoritmos: Um guia ilustrado para programadores e outros curiosos*.

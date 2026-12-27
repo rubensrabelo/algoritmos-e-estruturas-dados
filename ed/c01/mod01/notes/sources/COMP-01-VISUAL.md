@@ -44,10 +44,6 @@ Pontos principais sobre a notação Big O:
 * **Taxas de crescimento diferentes:** Algoritmos distintos escalam em velocidades diferentes; compreender isso evita gargalos e travamentos quando o sistema recebe grandes volumes de entrada.
 * **Garantia do pior cenário:** A notação Big O sempre considera a pior hipótese possível — o limite máximo de passos que o algoritmo pode levar para concluir a execução.
 
-**Na prática:**
-* [Código em Python](../../code/python/benchmark_search.py): Benchmark entre busca simples e binária (iterativa e recursiva), medindo tempo (ms) e memória (KB). *(Próximo passo: exportar para CSV e plotar com Matplotlib.)*
-* [Relatório completo](../../reports/REP-COMP-01.md): Tabela de resultados e análise técnica do experimento.
-
 ---
 
 ## Capítulo 03 — Recursão
@@ -83,6 +79,20 @@ Porém, existe um **custo de memória**: cada chamada empilhada ocupa um espaço
 
 * **Reescrever usando loops:** Trocar a recursão por estruturas de repetição tradicionais (`for` ou `while`), economizando memória.
 * **Usar *Tail Recursion* (Recursão de Cauda):** Estruturar a função para que a chamada recursiva seja a última instrução executada, permitindo que linguagens compatíveis reutilizem o mesmo espaço na pilha.
+
+---
+
+## Experimento Prático — Benchmark (Big O e Recursão)
+
+A partir dos exemplos do livro, criei este experimento prático para exercitar o raciocínio sobre os **Capítulos 01 e 03**, comparando **Busca Simples vs. Busca Binária** (iterativa e recursiva) em até 20 milhões de itens.
+
+* **Objetivo:** Observar na prática a diferença de escala ($O(n)$ vs. $O(\log n)$) no tempo de execução (ms) e o peso real da *Call Stack* (KB) para decidir quando usar recursão ou iteração.
+* **Resumo:** Em 20 milhões de registros, a busca binária resolve em `0,05 ms` contra `5,26 s` da busca simples. Na memória, a recursão linear ($O(n)$) estoura a pilha do Python (`RecursionError`) já em 5.000 itens, enquanto a recursão logarítmica ($O(\log n)$) consome apenas `1,56 KB` e empata com o loop.
+* **Evolução futura:** Como próximos passos (não implementados agora), pretendo exportar os resultados para **CSV** — exercitando a persistência de dados para comparações futuras com outras estruturas — e gerar **gráficos** para tornar a interpretação visual.
+
+* [Código em Python](../../code/python/benchmark_search.py) | [Relatório completo](../../reports/REP-COMP-01.md)
+
+
 
 ---
 
