@@ -106,7 +106,49 @@ Este capítulo aprofunda os pilares da linguagem **Rust** essenciais para projet
 
 ---
 
-Chapter 4 Design of Algorithms and Running Times
+## Capítulo 4 — Design de Algoritmos e Tempos de Execução
+
+Este capítulo explora a relação entre o design de algoritmos e seu desempenho, conectando análise assintótica, paradigmas clássicos, otimização prática e a escolha estratégica de estruturas de dados em **Rust**.
+
+### Compreendendo a Complexidade Algorítmica
+* **Notações Assintóticas:** Avaliam o comportamento do algoritmo conforme a entrada ($n$) cresce, descartando constantes e termos de menor ordem:
+  * **Big-O ($O$):** Limite superior (pior caso ou teto de crescimento).
+  * **Big-$\Omega$ ($\Omega$):** Limite inferior (melhor caso ou piso mínimo de operações).
+  * **Big-$\Theta$ ($\Theta$):** Limite firme/justo (*tight bound*), quando o crescimento superior e inferior coincidem.
+* **Cenários de Análise:** Diferenciação entre pior caso (garantia crítica de desempenho), melhor caso (otimista) e caso médio (comportamento esperado na prática).
+* **Complexidades de Tempo Comuns:**
+  * **$O(1)$ (Constante):** Acesso direto por índice em *array*.
+  * **$O(\log n)$ (Logarítmica):** Busca binária (reduz o espaço de busca pela metade a cada passo).
+  * **$O(n)$ (Linear):** Busca linear inspecionando elemento por elemento.
+  * **$O(n \log n)$ (Linearítmica):** Ordenações eficientes como *Merge Sort* e *Heapsort*.
+  * **$O(n^2)$ e $O(n^3)$ (Quadrática e Cúbica):** Laços aninhados (*Bubble Sort*, *Insertion Sort*, multiplicação ingênua de matrizes).
+  * **$O(2^n)$ e $O(n!)$ (Exponencial e Fatorial):** Força bruta combinatória e recursões sem otimização (ex.: Caixeiro Viajante ingênuo e permutações).
+* **Complexidade de Espaço e Fatores Práticos:** Mede a memória total usada (entrada, estruturas auxiliares e pilha de recursão). Na prática, localidade de *cache*, arquitetura de *hardware* e otimizações do compilador exigem complementar a teoria com *benchmarks* reais.
+
+### Técnicas de Design de Algoritmos
+* **Divisão e Conquista:** Divide o problema em subproblemas independentes, resolve-os recursivamente e combina as respostas (ex.: *Merge Sort*, *Quicksort* e Busca Binária).
+* **Programação Dinâmica (DP):** Resolve subproblemas sobrepostos armazenando resultados intermediários (*memoization* ou tabelas) para evitar recálculos (ex.: Fibonacci em $O(n)$, Problema da Mochila em $O(nW)$ e Multiplicação de Cadeia de Matrizes).
+* **Algoritmos Gulosos (*Greedy*):** Escolhem a opção localmente ótima a cada etapa buscando o ótimo global em problemas com subestrutura ótima (ex.: Prim e Kruskal para Árvore Geradora Mínima, e Dijkstra para caminhos mínimos sem pesos negativos).
+* **Backtracking:** Constrói soluções incrementalmente e abandona (*backtracks*) caminhos inválidos assim que violam restrições (ex.: *N-Queens* e *Subset Sum*).
+* **Branch and Bound:** Estende o *backtracking* para problemas de otimização, podando ramos cujo limite calculado não supera a melhor solução já encontrada (ex.: Problema do Caixeiro Viajante e Programação Linear Inteira).
+* **Algoritmos Randomizados:** Usam aleatoriedade para simplificar a lógica e evitar piores casos determinísticos (ex.: *Quicksort* com pivô aleatório e métodos de Monte Carlo).
+
+### Medição e Otimização de Desempenho
+* **Análise Empírica e *Profiling*:** Uso de *benchmarks* (`cargo bench`, `std::time`) e *profilers* (`perf`, `cargo-flamegraph`) para medir tempo real e localizar gargalos (*hot spots*).
+* **Micro-otimizações vs. Macro-otimizações:** Técnicas como *loop unrolling*, `#[inline]` e redução de *cache misses* ajudam, mas melhorar a complexidade algorítmica traz ganhos muito superiores.
+* **Paralelização e Memória:** Distribuição de tarefas em múltiplos núcleos usando *threads* e canais (com segurança garantida pelo *ownership*), além de compactação de dados (manipulação de bits e layout eficiente de memória).
+
+### O Papel das Estruturas de Dados na Eficiência
+* **Escolha Guiada pela Operação:**
+  * `HashMap`: Busca, inserção e remoção em $O(1)$ médio (pode degradar para $O(n)$ em colisões extremas).
+  * Árvores Balanceadas (`BTreeMap`, AVL, Rubro-Negra): Mantêm dados ordenados com operações previsíveis em $O(\log n)$.
+  * *Heaps* (`BinaryHeap`): Ideais para filas de prioridade com acesso rápido ao maior/menor elemento e atualização em $O(\log n)$.
+  * `VecDeque`: Operações eficientes nas duas extremidades para filas.
+* **Estáticas vs. Dinâmicas:** *Arrays* fixos oferecem previsibilidade e excelente localidade de *cache*, enquanto estruturas dinâmicas (`Vec`, listas encadeadas) priorizam flexibilidade de tamanho ao custo de alocações.
+* **Estruturas Avançadas e Casos Reais:** *Tries* (buscas por prefixo/autocompletar), *Segment Trees* (consultas de intervalo em $O(\log n)$), *Suffix Trees* (processamento de strings), *B-Trees* em bancos de dados e representações de grafos em roteamento de rede.
+
+### Conclusão e Prática
+* O capítulo encerra propondo exercícios práticos em Rust focados em comparar complexidades com *benchmarks* (busca linear, binária e *bubble sort*), visualizar a recursão do *Merge Sort*, otimizar memória na Programação Dinâmica (Mochila 1D vs. 2D), identificar gargalos com *profiling* e comparar *Tries* contra tabelas hash.
 
 
 --- 
