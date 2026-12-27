@@ -31,18 +31,22 @@ flowchart LR
     J --> C
 ```
 
-[Clique aqui](../../python/binary_search.py) para ver o código em Python.
+[Clique aqui](../../code/python/binary_search.py) para ver o código em Python.
 
 
 ### Tempo de Execução e Notação Big O
 
-A **notação Big O** é uma forma padrão de medir a velocidade e a eficiência de um algoritmo. Ela é essencial quando você usa códigos prontos de outras pessoas e precisa avaliar se aquela solução é realmente boa.
+A **notação Big O** é uma forma padrão de expressar a eficiência e o crescimento de custo de um algoritmo. Ela é essencial quando você utiliza códigos prontos de terceiros e precisa avaliar se aquela solução realmente escala bem.
 
-Pontos principais sobre o Big O:
+Pontos principais sobre a notação Big O:
 
-* **Foco no crescimento, não no relógio:** O Big O não mede o tempo em segundos, mas sim como o **número de operações aumenta** à medida que a quantidade de dados cresce.
-* **Taxas diferentes:** Algoritmos diferentes crescem em velocidades diferentes; saber disso evita que seu programa trave quando receber muitos dados.
-* **Pior cenário:** A notação Big O sempre considera a pior hipótese possível (o máximo de passos que o algoritmo pode levar para terminar).
+* **Foco no crescimento, não no relógio:** O Big O não mede o tempo exato em segundos, mas sim como o **número de operações aumenta** à medida que o volume de dados cresce.
+* **Taxas de crescimento diferentes:** Algoritmos distintos escalam em velocidades diferentes; compreender isso evita gargalos e travamentos quando o sistema recebe grandes volumes de entrada.
+* **Garantia do pior cenário:** A notação Big O sempre considera a pior hipótese possível — o limite máximo de passos que o algoritmo pode levar para concluir a execução.
+
+**Na prática:**
+* [Código em Python](../../code/python/benchmark_search.py): Benchmark entre busca simples e binária (iterativa e recursiva), medindo tempo (ms) e memória (KB). *(Próximo passo: exportar para CSV e plotar com Matplotlib.)*
+* [Relatório completo](../../reports/REP-COMP-01.md): Tabela de resultados e análise técnica do experimento.
 
 ---
 
@@ -69,7 +73,7 @@ flowchart LR
     G --> H(["Retorna resultado final"])
 ```
 
-[Clique aqui](../../python/factorial.py) para ver o código em Python de forma recursiva.
+[Clique aqui](../../code/python/factorial.py) para ver o código em Python de forma recursiva.
 
 ### Vantagens e Custos da Pilha de Chamadas
 
