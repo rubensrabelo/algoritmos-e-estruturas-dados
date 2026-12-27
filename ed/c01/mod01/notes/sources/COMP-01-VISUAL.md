@@ -17,7 +17,7 @@ Ao procurar um item em uma lista de dados, a estratégia usada define o quão r�
 #### Passo a Passo da Busca Binária
 
 ```mermaid
-flowchart TD
+flowchart LR
     A(["Início: Lista Ordenada + Alvo"]) --> B["Define baixo = 0 e alto = len - 1"]
     B --> C{"baixo <= alto?"}
     C -- Não --> D(["Retorna None / Não encontrado"])
@@ -58,7 +58,7 @@ Pontos principais sobre o Big O:
 #### Fluxo Geral da Recursão
 
 ```mermaid
-flowchart TD
+flowchart LR
     A(["Início: Chama Função(entrada)"]) --> B{"É o Caso Base?"}
     B -- Sim --> C["Retorna resultado direto"]
     B -- Não --> D["Caso Recursivo: reduz o problema"]
